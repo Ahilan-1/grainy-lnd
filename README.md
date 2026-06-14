@@ -1,73 +1,66 @@
-# React + TypeScript + Vite
+# Grainy
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Against the grain.** A social network that doesn't treat you like a product. Owned by the people who use it.
 
-Currently, two official plugins are available:
+No AI feeds. No algorithm. No brainrot. Just your friends.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What is this?
 
-## React Compiler
+This repo is the landing page and membership gateway for **Grainy**, a community-owned social media co-op. It's a single-page React app built with TypeScript and Vite.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The site serves as both a manifesto and an entry point. To join, you don't sign up with an email — you prove your timing by stopping a hidden timer at exactly 9.00 seconds. Pass the trial, get a unique bumber code, and enter the Discord inner circle.
 
-## Expanding the ESLint configuration
+## Background
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Grainy was started by people who left a project called **Breader** after discovering its founder (referred to as **Beetroot**) was running what was publicly called a co-op but was actually a top-down operation. The codebase had red flags, volunteers were being used as free labor, and the community had no real voting power. Grainy is the attempt to do it right — a true co-op with no corporation, no single leader, and no secret control.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Features
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **Friend-only feeds** — No algorithmic scrolling or AI curation. See only what your friends share.
+- **Privacy first** — No data selling, no surveillance. Your information belongs to you.
+- **Community owned** — Every funder gets an equal vote. No weighted tiers, no special treatment.
+- **No corporate ads** — Only friend-to-friend promotion.
+- **Deep customization** — Profiles you can actually make your own.
+- **Founders badge** — Permanent recognition for early subscribers.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Tech stack
+
+- React 19
+- TypeScript 6
+- Vite 8
+- ESLint (flat config)
+
+## Development
+
+```sh
+npm run dev      # Start dev server (Vite)
+npm run build    # Type-check + production build
+npm run preview  # Preview production build
+npm run lint     # Run ESLint
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Project structure
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+├── App.tsx       # Main landing page with all sections + join game
+├── App.css       # All component styles (scroll reveal, timer, cards, etc.)
+├── index.css     # CSS variables, reset, dark mode tokens
+└── main.tsx      # Entry point
+```
+
+## Governance
+
+Every person who funds Grainy — through Patreon, Substack, or Kickstarter — has equal rights and an equal vote. The board is elected by the community. Anyone can run. Anyone can vote. Feature proposals are discussed and decided openly.
+
+## Funding
+
+- [Patreon](https://patreon.com)
+- [Substack](https://substack.com)
+- [Kickstarter](https://kickstarter.com)
+
+Subscription features (under $5/month) are voted on by the community.
+
+## License
+
+Not yet licensed. All rights reserved.
